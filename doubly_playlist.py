@@ -30,12 +30,12 @@ class DoublyLinkedList:
     #         yield current
     #         current=current.next
 
-      def display_playlist(self):
-            if self.head is None:
+    def display_playlist(self):
+        if self.head is None:
             print("The Playlist is empty")
         else:
-            print("Playlist:")
-            for song in self:
+            current=self.head
+            while(current==true):
                 print(f"ID: {song.song_id}, Title: {song.title}, Artist: {song.artist}, Album: {song.album}, Duration: {song.duration} seconds")
-        
+            
       
