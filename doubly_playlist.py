@@ -120,9 +120,10 @@ class DoublyLinkedList:
     def reverse_song(self):
         current=self.head
         while current:
+            prev=current.next
             current.next=prev
-            prev=current
-            current.next=current
+            current.prev=current.next
+            current=prev
 
         
 
