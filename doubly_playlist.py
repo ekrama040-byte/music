@@ -8,3 +8,15 @@ def __init__(self, song_id, title, artist, album, duration):
         self.next = None
         self.prev = None
 
+
+class DoublyLinkedList:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+        self.current=None
+        self.size=
+
+
+    def unlink(node): 
+        node.prev.next = node.next
+        node.next.prev = node.prev
