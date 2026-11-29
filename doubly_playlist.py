@@ -59,3 +59,15 @@ class DoublyLinkedList:
         print("Song not found in the playlist.")
         return None
       
+    def next_song(self):
+        if self.head=None:
+            return 
+        
+        else:
+            if self.current.next is None:
+                return 
+            self.current=self.current.next
+        return self.current
+            
+    
+
