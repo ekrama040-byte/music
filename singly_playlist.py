@@ -27,13 +27,15 @@ class SinglyLinkedList:
         while current is not None:
             yield current
             current=current.next
-
+    def current_song(self):
+        return self.current
+        
     def display_playlist(self):
         if self.head is None:
             print("The Playlist is empty")
         else:
-            print("Playlist:")
-            for song in self:
+            current=self.head
+            while(current==true):
                 print(f"ID: {song.song_id}, Title: {song.title}, Artist: {song.artist}, Album: {song.album}, Duration: {song.duration} seconds")
             
     
@@ -53,8 +55,6 @@ class SinglyLinkedList:
         print("Song not found in the playlist.")
         return None
 
-    def current_song(self):
-        return self.current
 
     def next_song(self):
         if self.current is None:
