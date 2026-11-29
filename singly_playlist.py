@@ -85,23 +85,16 @@ class SinglyLinkedList:
     def insert_song(self, position,new_song):
         self.position=position
         if position < 0 or position > self.size:
-            raise ValueError("position must be between 0 and the size of the playlist.")
+            return false
+       
         new_song=song(song_id, title, artist, album, duration) 
+       
         for existing in self:
             if existing.song_id==new_song.song_id:
                 return (f"the song already exist with the id:{new_song.song_id}")
 
         if self.head is None:
-                self.head = new_song
-                self.tail = new_song
-                self.current = new_song
-            
-        elif position == 0:
-            new_song.next = self.head
             self.head = new_song
-        elif position == self.size:
-            self.tail.next = new_song
-            self.tail = new_song
         else:
             current = self.head
             for _ in range(position - 1):
@@ -109,42 +102,6 @@ class SinglyLinkedList:
             new_song.next = current.next
             current.next = new_song
         self.size +=1
-    def remove_song(self,song_id):
-        
-        for existing in self:
-            if (existing.song_id!=song_id):
-                return "the id that you're looking to remove isn't exist"
-            else:
-                current = self.head
-                while current is not
-                    current = current.next
-                    if(existing.song_id==song_id):
-                        return current
-                        
-                current.next=current.next.next
-    # def remove_song(self, song_id):
-    #     if self.head is None:
-    #         return "the playlist is empty"
-
-    #     if self.head.song_id == song_id:
-    #         if self.current == self.head:
-    #             self.current = self.head.next
-    #         self.head = self.head.next
-    #         self.size -= 1
-    #         return
-        
-    #     current=self.head
-    #     while current.next is not None:
-    #         if current.next.song_id == song_id:
-    #             if self.current == current.next:
-    #                 self.current = current.next.next if current.next.next is not None else current
-    #             if current.next == self.tail:
-    #                 self.tail = current
-    #             self.size -=1
-    #             current.next=current.next.next
-    #             return 
-    #         current=current.next
-    #     return "the id that you're looking to remove isn't exist"
     
     def remove_song(self, song_id):
         prev, current = None, self.head
