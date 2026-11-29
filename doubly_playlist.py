@@ -69,5 +69,19 @@ class DoublyLinkedList:
             self.current=self.current.next
         return self.current
             
-    
+    def add_song(self,new_song):
+        new_song=song(song_id, title, artist, album, duration)
+        
+        for existing in self:
+            if existing.song_id==song_id:
+                  raise ValueError("Song ID already exists in the playlist.")
+
+        if self.head is None:
+            self.head = new_song
+        
+        else:
+            new_song.prev=self.tail
+            self.tail.next=new_song
+            self.tail=new_song
+        self.size += 1
 
