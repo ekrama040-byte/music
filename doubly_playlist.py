@@ -105,6 +105,20 @@ class DoublyLinkedList:
             current.next=new_song
             current.next.prev=new_song
         self.size +=1
+    
+    def remove_song(self, song_id):
+        while current is not None and current.song_id != song_id:
+            if current is None:
+                return False 
+            if prev is None:
+                self.head = cur.next 
+            else:
+                current.prev.next = current.next 
+                current.next.prev = current.prev
+            self.size -= 1
+            return Tru
+
+        
 
     
 
