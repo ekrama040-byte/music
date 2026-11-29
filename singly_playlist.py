@@ -122,31 +122,42 @@ class SinglyLinkedList:
                         return current
                         
                 current.next=current.next.next
-    def remove_song(self, song_id):
-        if self.head is None:
-            return "the playlist is empty"
+    # def remove_song(self, song_id):
+    #     if self.head is None:
+    #         return "the playlist is empty"
 
-        if self.head.song_id == song_id:
-            if self.current == self.head:
-                self.current = self.head.next
-            self.head = self.head.next
-            self.size -= 1
-            return
+    #     if self.head.song_id == song_id:
+    #         if self.current == self.head:
+    #             self.current = self.head.next
+    #         self.head = self.head.next
+    #         self.size -= 1
+    #         return
         
-        current=self.head
-        while current.next is not None:
-            if current.next.song_id == song_id:
-                if self.current == current.next:
-                    self.current = current.next.next if current.next.next is not None else current
-                if current.next == self.tail:
-                    self.tail = current
-                self.size -=1
-                current.next=current.next.next
-                return 
-            current=current.next
-        return "the id that you're looking to remove isn't exist"
+    #     current=self.head
+    #     while current.next is not None:
+    #         if current.next.song_id == song_id:
+    #             if self.current == current.next:
+    #                 self.current = current.next.next if current.next.next is not None else current
+    #             if current.next == self.tail:
+    #                 self.tail = current
+    #             self.size -=1
+    #             current.next=current.next.next
+    #             return 
+    #         current=current.next
+    #     return "the id that you're looking to remove isn't exist"
     
-
+    def remove_song(self, song_id):
+        prev, current = None, self.head
+        while current is not None and current.song_id != song_id:
+            prev, cur = cur, cur.next
+            if cur is None:
+                return False 
+            if prev is None:
+                self.head = cur.next 
+            else:
+                prev.next = cur.next 
+            self.size -= 1
+            return True
                 
 
                 
