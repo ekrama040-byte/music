@@ -14,9 +14,28 @@ class DoublyLinkedList:
         self.head = None
         self.tail = None
         self.current=None
-        self.size=
+        self.size=0
 
 
     def unlink(node): 
         node.prev.next = node.next
         node.next.prev = node.prev
+    
+    def __len__(self):
+        return self.size
+    
+    # def __iter__(self):
+    #     current=self.head.next
+    #     while current is not self.head:
+    #         yield current
+    #         current=current.next
+
+      def display_playlist(self):
+            if self.head is None:
+            print("The Playlist is empty")
+        else:
+            print("Playlist:")
+            for song in self:
+                print(f"ID: {song.song_id}, Title: {song.title}, Artist: {song.artist}, Album: {song.album}, Duration: {song.duration} seconds")
+        
+      
