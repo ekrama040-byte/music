@@ -29,7 +29,7 @@ class SinglyLinkedList:
             current=current.next
     def current_song(self):
         return self.current
-        
+
     def display_playlist(self):
         if self.head is None:
             print("The Playlist is empty")
@@ -57,11 +57,11 @@ class SinglyLinkedList:
 
 
     def next_song(self):
-        if self.current is None:
-            print("The Playlist is empty.")
-        elif self.current.next is None:
-            print("you have reached the end of the playlist.")
+        if self.head is None:
+            return
         else:
+            if self.current.next is None:
+                return 
             self.current=self.current.next
         return self.current
 
