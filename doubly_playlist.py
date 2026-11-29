@@ -116,7 +116,13 @@ class DoublyLinkedList:
                 current.prev.next = current.next 
                 current.next.prev = current.prev
             self.size -= 1
-            return Tru
+            return true
+    def reverse_song(self):
+        current=self.head
+        while current:
+            current.next=prev
+            prev=current
+            current.next=current
 
         
 
