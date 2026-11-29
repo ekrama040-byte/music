@@ -74,8 +74,7 @@ class SinglyLinkedList:
 
         if self.head is None:
             self.head = new_song
-            self.tail = new_song
-            self.current = new_song
+        
         else:
             self.tail.next=new_song
             self.tail=new_song
@@ -115,6 +114,20 @@ class SinglyLinkedList:
                 prev.next = cur.next 
             self.size -= 1
             return True
+    def reverse_playlist(self):
+        if self.head == None:
+            print("your list is empty") 
+            return 
+        if self.size==1:
+            return self.head
+        current=self.head
+        for nodes in self:
+            current.next.next=current.next
+            self.tail==self.head
+        return " -> ".join(map(str, self)) + " -> None"
+          
+
+
                 
 
                 
