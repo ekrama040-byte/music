@@ -24,6 +24,9 @@ class DoublyLinkedList:
     def __len__(self):
         return self.size
     
+    def current_song(self):
+        return self.current
+    
     # def __iter__(self):
     #     current=self.head.next
     #     while current is not self.head:
@@ -45,4 +48,14 @@ class DoublyLinkedList:
         for song in self:
             total+=song.duration
         return total
+
+    def search_song(self, title):
+        matches=[]
+        for song in self:
+            if song.title.lower()==title.lower():
+                matches.append(song)
+        if matches:
+            return matches
+        print("Song not found in the playlist.")
+        return None
       
