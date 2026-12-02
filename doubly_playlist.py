@@ -27,11 +27,11 @@ class DoublyLinkedList:
     def current_song(self):
         return self.current
     
-    # def __iter__(self):
-    #     current=self.head.next
-    #     while current is not self.head:
-    #         yield current
-    #         current=current.next
+    def __iter__(self):
+        current=self.head
+        while current is None:
+            yield current
+            current=current.next
     def previous_song(self):
         return self.prev
 
