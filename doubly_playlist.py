@@ -49,15 +49,14 @@ class DoublyLinkedList:
             total+=song.duration
         return total
 
-    def search_song(self, title):
+    def search_song(self,title):
         matches=[]
-        for song in self:
-            if song.title.lower()==title.lower():
+        current=self.head
+        while current!=None:
+            if  current.title.lower=song.title.lower:
                 matches.append(song)
-        if matches:
-            return matches
-        print("Song not found in the playlist.")
-        return None
+            current=current.next
+        return matches
       
     def next_song(self):
         if self.head=None:
@@ -107,23 +106,23 @@ class DoublyLinkedList:
         self.size +=1
     
     def remove_song(self, song_id):
+        current = self.head
         while current is not None and current.song_id != song_id:
-            if current is None:
-                return False 
-            if prev is None:
-                self.head = cur.next 
-            else:
-                current.prev.next = current.next 
-                current.next.prev = current.prev
-            self.size -= 1
-            return true
+            current =current.next
+        if current.prev !=None:
+            current.prev = current.next
+        else:
+            self.head = current.next
+        if current.next!=None:
+            current.next.prev=current.prev
+            
     def reverse_song(self):
         current=self.head
         while current:
-            prev=current.next
-            current.next=prev
+            temp=current.prev
             current.prev=current.next
-            current=prev
+            current.next=temp
+            current=current.prev
 
         
 
