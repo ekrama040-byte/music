@@ -11,13 +11,17 @@ class Song:
         
 class CircularLinkedList:
     def __init__ (self):
-        self.head=head
-        self.tail=tail
+        self.head=None
+        self.tail=None
+        self.current=None
         self.size=0
     def __len__(self):
         return self.size
 
     def __iter__(self):
+        if self.head is None:
+            return None
+
         current=self.head
         while True:
             yield current
@@ -32,6 +36,7 @@ class CircularLinkedList:
             return None
         for song in self:
             print(f"id:{song.id} title:{song.title} artist:{song.artist} duration:{song.duration}")
+
     def total_duration(self):
         return sum(song.duration for song in self)
 
@@ -45,23 +50,26 @@ class CircularLinkedList:
 
         else:
             self.current = self.current.next
-            return self.current
+        return self.current
 
     def add_song(self,new_song):
         new_song=song(song_id,title,artist,album,duration)
         if self.head is None:
             self.head=new_song
+            self.tail=new_song
+            new_song.next=self.head
         else:
             new_song.next=self.head
             self.tail.next=new_song
             self.tail=new_song
+            
         self.size++
     
     def insert_song(self,position,new_song):
         if position < 0 or position > self.size:
             raise ValueError("position must be between o and size of the linked list")
         for existing in self:
-            if existing.song_id==new_song.id:
+            if existing.id==new_song.id:
                 print("choose different id the id is already exist in the list")
                 return
         if position == 0:
