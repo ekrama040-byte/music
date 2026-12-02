@@ -45,16 +45,16 @@ class SinglyLinkedList:
             total+=song.duration
         return total
     
-    def search_song(self, title):
-        matches=[]
-        for song in self:
-            if song.title.lower()==title.lower():
-                matches.append(song)
-        if matches:
-            return matches
-        print("Song not found in the playlist.")
-        return None
 
+    def search_song(self,title):
+        matches=[]
+        current=self.head
+        while current!=None:
+            if  current.title.lower=song.title.lower:
+                matches.append(song)
+            current=current.next
+        return matches
+        
 
     def next_song(self):
         if self.head is None:
@@ -75,6 +75,7 @@ class SinglyLinkedList:
         if self.head is None:
             self.head = new_song
         
+
         else:
             self.tail.next=new_song
             self.tail=new_song
@@ -105,28 +106,28 @@ class SinglyLinkedList:
     def remove_song(self, song_id):
         prev, current = None, self.head
         while current is not None and current.song_id != song_id:
-            prev, cur = cur, cur.next
-            if cur is None:
+            prev, current = current, current.next
+            if current is None:
                 return False 
             if prev is None:
-                self.head = cur.next 
+                self.head = current.next 
             else:
-                prev.next = cur.next 
+                prev.next = current.next 
             self.size -= 1
             return True
-    def reverse_playlist(self):
-        if self.head == None:
-            print("your list is empty") 
-            return 
-        if self.size==1:
-            return self.head
-        current=self.head
-        for nodes in self:
-            current.next.next=current.next
-            self.tail==self.head
-        return " -> ".join(map(str, self)) + " -> None"
-          
 
+
+    def reverse_playlist(self):
+        prev,current=None,self.head
+
+        while current:
+            temp=prev
+            current.next=temp
+            current=prev
+            
+      
+        
+    
 
                 
 
