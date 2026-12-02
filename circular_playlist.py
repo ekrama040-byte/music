@@ -1,0 +1,123 @@
+class Song:
+    def __init__(self, song_id, title, artist, album, duration):
+        if not isinstance(duration , int) or duration <=0:
+            raise ValueError ("Duration must be integer and positive")
+        self.song_id = song_id
+        self.title = title
+        self.artist = artist
+        self.album = album
+        self.duration = duration
+        self.next = None
+        
+class CircularLinkedList:
+    def __init__ (self):
+        self.head=head
+        self.tail=tail
+        self.size=0
+    def __len__(self):
+        return self.size
+
+    def __iter__(self):
+        current=self.head
+        while True:
+            yield current
+            current = current.next
+            if current is self.head:
+                break
+    def current_song(self):
+        return self.current
+    
+    def display_playlist(self):
+        if self.head is None:
+            return None
+        for song in self:
+            print(f"id:{song.id} title:{song.title} artist:{song.artist} duration:{song.duration}")
+    def total_duration(self):
+        return sum(song.duration for song in self)
+
+    def search_song(self,title):
+        return [song for song in self if song.title.lower()== title.lower]
+    def next_song(self):
+        if self.head is None:
+            return None
+        if self.current is None:
+            self.current = self.head
+
+        else:
+            self.current = self.current.next
+            return self.current
+
+    def add_song(self,new_song):
+        new_song=song(song_id,title,artist,album,duration)
+        if self.head is None:
+            self.head=new_song
+        else:
+            new_song.next=self.head
+            self.tail.next=new_song
+            self.tail=new_song
+        self.size++
+    
+    def insert_song(self,position,new_song):
+        if position < 0 or position > self.size:
+            raise ValueError("position must be between o and size of the linked list")
+        for existing in self:
+            if existing.song_id==new_song.id:
+                print("choose different id the id is already exist in the list")
+                return
+        if position == 0:
+            new_song.next=self.head
+            self.head=new_song 
+            self.tail.next=self.head
+        else:
+            current=self.head
+            for _ in range (position -1):
+                current = current.next
+            new_song.next=current.next
+            current.next=new_song
+        self.size ++
+        return True
+    
+    def remove_song(self,song_id):
+        for existing in self:
+            if existing.song_id!=song_id:
+                print("the id isn't in the list")
+                return
+
+        prev,current=self.tail,self.head
+        
+        prev, current = None, self.head
+        while current is not None and current.song_id != song_id:
+            if current=self.head:
+                return False
+        if self.size=1:
+            self.head=None
+            self.tail=None
+
+        else:
+            prev.next=current.next
+            if current is self.head:
+                self.head=current.next
+            if current is self.tail:
+                self.tail=prev
+            
+        self.size --
+        return True
+    
+    def reverse_song(self):
+        if self.size<=1:
+            return True
+        prev,current=self.tail,self.head
+        for _ in range(self.size):
+            temp=current.next
+            current.next=prev
+            current=prev
+            current=temp
+        self.head,self.tail=self.tail,self.head
+            
+
+
+
+        
+        
+
+    
