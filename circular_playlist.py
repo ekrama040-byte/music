@@ -35,13 +35,13 @@ class CircularLinkedList:
         if self.head is None:
             return None
         for song in self:
-            print(f"id:{song.solid_id} title:{song.title} artist:{song.artist} duration:{song.duration}")
+            print(f"id:{song.song_id} title:{song.title} artist:{song.artist} duration:{song.duration}")
 
     def total_duration(self):
         return sum(song.duration for song in self)
 
     def search_song(self,title):
-        return [song for song in self if song.title.lower()== title.lower]
+        return [song for song in self if song.title.lower()== title.lower()]
     def next_song(self):
         if self.head is None:
             return None
@@ -53,7 +53,7 @@ class CircularLinkedList:
         return self.current
 
     def add_song(self,new_song):
-        new_song=song(song_id,title,artist,album,duration)
+      
         if self.head is None:
             self.head=new_song
             self.tail=new_song
@@ -63,7 +63,7 @@ class CircularLinkedList:
             self.tail.next=new_song
             self.tail=new_song
 
-        self.size++
+        self.size+=1
     
     def insert_song(self,position,new_song):
         if position < 0 or position > self.size:
@@ -72,6 +72,9 @@ class CircularLinkedList:
             if existing.song_id==new_song.song_id:
                 print("choose different id the id is already exist in the list")
                 return
+        if self.head is None or position == self.size:
+            self.add_song(new_song)
+            return True
         if position == 0:
             new_song.next=self.head
             self.head=new_song 
@@ -82,24 +85,23 @@ class CircularLinkedList:
                 current = current.next
             new_song.next=current.next
             current.next=new_song
-        self.size ++
+        self.size +=1
         return True
     
     def remove_song(self,song_id):
-        for existing in self:
-            if existing.song_id!=song_id:
-                print("the id isn't in the list")
-                return
-
-        prev,current=self.tail,self.head
+        if self.head is None:
+            return False
         
-        prev, current = None, self.head
-        while current is not None and current.song_id != song_id:
-            if current=self.head:
+        prev,current=self.tail,self.head
+        while current.song_id != song_id:
+            prev,current =current,current.next
+            if current == self.head:
                 return False
-        if self.size=1:
+            
+        if self.size==1:
             self.head=None
             self.tail=None
+            self.current=None
 
         else:
             prev.next=current.next
@@ -108,7 +110,7 @@ class CircularLinkedList:
             if current is self.tail:
                 self.tail=prev
             
-        self.size --
+        self.size -=1
         return True
     
     def reverse_song(self):
@@ -118,7 +120,7 @@ class CircularLinkedList:
         for _ in range(self.size):
             temp=current.next
             current.next=prev
-            current=prev
+            prev = current
             current=temp
         self.head,self.tail=self.tail,self.head
             
