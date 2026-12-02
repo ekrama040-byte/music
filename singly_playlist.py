@@ -1,5 +1,7 @@
 class song:
     def __init__(self, song_id, title, artist, album, duration):
+        if not isinstance(duration,int) or duration <= 0:
+            raise ValueError("duration  must e postive number")
         self.song_id = song_id
         self.title = title
         self.artist = artist
@@ -7,12 +9,8 @@ class song:
         self.duration = duration
         self.next = None
        
-        if isinstance(duration,int)and duration > 0:
-            self.duration = duration
-        else:
-            raise ValueError("Duration must be a positive integer.")
-
 class SinglyLinkedList:
+    
     def __init__(self):
         self.head = None
         self.tail = None
@@ -27,15 +25,16 @@ class SinglyLinkedList:
         while current is not None:
             yield current
             current=current.next
+
     def current_song(self):
         return self.current
 
     def display_playlist(self):
         if self.head is None:
-            print("The Playlist is empty")
+            return None
         else:
             current=self.head
-            while(current==true):
+            for song in self:
                 print(f"ID: {song.song_id}, Title: {song.title}, Artist: {song.artist}, Album: {song.album}, Duration: {song.duration} seconds")
             
     
@@ -58,12 +57,15 @@ class SinglyLinkedList:
 
     def next_song(self):
         if self.head is None:
-            return
+            return None
+        elif self.current==None:
+            self.current=self.head
+            return self.current 
+        elif self.current.next is not None:
+                self.current =self.current.next
+                return self.current
         else:
-            if self.current.next is None:
-                return 
-            self.current=self.current.next
-        return self.current
+            return None
 
     def add_song(self,new_song):
         new_song=song(song_id, title, artist, album, duration)
@@ -74,8 +76,7 @@ class SinglyLinkedList:
 
         if self.head is None:
             self.head = new_song
-        
-
+    
         else:
             self.tail.next=new_song
             self.tail=new_song
@@ -93,14 +94,19 @@ class SinglyLinkedList:
             if existing.song_id==new_song.song_id:
                 return (f"the song already exist with the id:{new_song.song_id}")
 
-        if self.head is None:
-            self.head = new_song
+        if postion ==0:
+            new_song.next=self.head
+            self.head=new_song
+     
         else:
             current = self.head
             for _ in range(position - 1):
                 current = current.next
             new_song.next = current.next
             current.next = new_song
+            if new_song.next is None:
+                self.tail=new_song
+
         self.size +=1
     
     def remove_song(self, song_id):
@@ -118,6 +124,8 @@ class SinglyLinkedList:
 
 
     def reverse_playlist(self):
+        if self.size<= 1:
+            return True
         prev,current=None,self.head
 
         while current:
