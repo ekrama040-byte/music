@@ -1,5 +1,4 @@
 import pytest 
-
 from circular_playlist import Song, CircularLinkedList
 
 
