@@ -31,5 +31,15 @@ def test_add_rejects_bad_input():
         pl.add_song(Song(1,"Copy","X","Y",100))
     with pytest.raises(ValueError):
         Song(9,"Bad","X","Y",0)
-    asert len(pl) == 3
+    assert len(pl) == 3
+
+def test_insert():
+    pl,song_1,song_2,song_3 =setup()
+    song_4,song_5,song_6=(Song(i,t,"X","Y",100) for i,t in ((4,"D"),( 5,"E"),(6,"F")))
+    pl.insert_song(0,song_4)
+    pl.insert_song(2,song_5)
+    pl.inser_song(5,song_6)
+    asser list(pl) == [song_4,song_1,song_5,song_2,song_3,song_6]
+    assert pl.current_song() is song_1
+    assert pl.tail.next is None
 
