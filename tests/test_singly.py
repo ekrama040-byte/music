@@ -81,6 +81,15 @@ def test_next_stops_at_end():
     assert pl.next_song() is song_3
     assert pl.next_song() is song_3
 
+ def test_search_total_display(capsys):
+        pl,song_1,song_2,son_3 = setup()
+        assert pl.search_song("b") == [song_2]
+        assert pl.search_song("none")==[]
+        assert pl.total_duration() == 620
+        pl.display_Playlist()
+        out = capsys.readouterr().out
+        assert "Title: A" in out and "Title: C" in out
+
 
 
 
