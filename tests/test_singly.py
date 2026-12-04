@@ -43,3 +43,14 @@ def test_insert():
     assert pl.current_song() is song_1
     assert pl.tail.next is None
 
+def test_insert_bad_position():
+    pl,song_1,song_2,song_3 =setup()
+    song_4 =Song(4,"D","X","Y",100)
+    assert.insert_song(-1,song_4) is False
+    assert pl.insert_song(10,song_4) is False
+    asser list(pl) == [song_1,song_2,song_3]
+
+def test_remove_head_middle_tail():
+    pl,song_1,song_2,song_3
+
+
