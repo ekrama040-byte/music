@@ -51,6 +51,15 @@ def test_insert_bad_position():
     asser list(pl) == [song_1,song_2,song_3]
 
 def test_remove_head_middle_tail():
-    pl,song_1,song_2,song_3
+    pl,song_1,song_2,song_3= setup()
+    pl.add_song(Song(4,"D","X","Y",100))
+    pl.remove_song(1)
+    pl.remove_song(3)
+    pl.remove_song(4)
+    assert list(pl) ==[song_2]
+    assert pl.head is pl.tail
+    assert pl.tail.next is None
+    
+
 
 
