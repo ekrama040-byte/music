@@ -90,6 +90,17 @@ def test_next_stops_at_end():
         out = capsys.readouterr().out
         assert "Title: A" in out and "Title: C" in out
 
+def test_reverse():
+    pl, song_1, song_2,song_3 = setup()
+    pl.next_song()              
+    pl.reverse_playlist()
+    assert list(pl) == [song_3,song_2,song_1]
+    assert pl.current_song() is song_2
+    assert pl.tail.next is None
+
+
+
+
 
 
 
