@@ -64,25 +64,11 @@ class SinglyLinkedList:
                 self.current =self.current.next
                 return self.current
         else:
-            return None
+            print("End of playlist")
+            return self.current
 
     def add_song(self,new_song):
-        
-        for existing in self:
-            if existing.song_id==new_song.song_id:
-                  raise ValueError("Song ID already exists in the playlist.")
-        new_song.next=None
-        if self.head is None:
-            self.head = new_song
-            self.tail=new_song
-            self.current=new_song
-    
-        else:
-            self.tail.next=new_song
-            self.tail=new_song
-           
-        self.size += 1
-        return True
+        return self.insert_song(self.size, new_song)
 
     def insert_song(self, position,new_song):
         if position < 0 or position > self.size:
@@ -97,7 +83,7 @@ class SinglyLinkedList:
             self.head=new_song
             if self.tail is None:
                 self.tail = new_song
-                self.current=new_song
+        
         elif position == self.size:
             self.tail.next=new_song
             self.tail=new_song
@@ -110,6 +96,8 @@ class SinglyLinkedList:
             current.next = new_song
 
         self.size +=1
+        if self.current is None:
+            return self.current
         return True
     
     def remove_song(self, song_id):
