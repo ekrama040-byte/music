@@ -75,6 +75,14 @@ def test_remove_current():
     pl.remove_song(3)
     assert pl.current_song() is song_1
 
+def test_next_stops_at_end():
+    pl,song_1,song_2,song_3 =setup()
+    assert pl.next_song() is song_2 
+    assert pl.next_song() is song_3
+    assert pl.next_song() is song_3
+
+
+
 
 
 
