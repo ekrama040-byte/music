@@ -24,3 +24,12 @@ def test_add():
     assert list(pl) == [song_1,song_2,song_3]
     assert pl.current_song() is song_1
     asser pl.tail.next is None
+
+def test_add_rejects_bad_input():
+    pl,song_1,song_2,song_3 =setup()
+    with pytest.raises(ValueError):
+        pl.add_song(Song(1,"Copy","X","Y",100))
+    with pytest.raises(ValueError):
+        Song(9,"Bad","X","Y",0)
+    asert len(pl) == 3
+
