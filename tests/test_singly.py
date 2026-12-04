@@ -4,9 +4,9 @@ from singly_playlist import SinglyLinkedList
 
 def setup():
     song_1= Song(1, "A" , "Artist" , "Album" , 180)
-    song_2= Song(2, "B" , "Artist" , "Album" , 180)
-    song_3= Song(3, "C" , "Artist" , "Album" , 180)
-    pl = SonglyLinkedList()
+    song_2= Song(2, "B" , "Artist" , "Album" , 240)
+    song_3= Song(3, "C" , "Artist" , "Album" , 200)
+    pl = SinglyLinkedList()
     for song in (song_1 , song_2, song_3):
         pl.add_song(song)
     return pl,song_1,song_2,song_3
@@ -23,7 +23,7 @@ def test_add():
     pl,song_1,song_2,song_3 =setup()
     assert list(pl) == [song_1,song_2,song_3]
     assert pl.current_song() is song_1
-    asser pl.tail.next is None
+    assert pl.tail.next is None
 
 def test_add_rejects_bad_input():
     pl,song_1,song_2,song_3 =setup()
@@ -38,17 +38,17 @@ def test_insert():
     song_4,song_5,song_6=(Song(i,t,"X","Y",100) for i,t in ((4,"D"),( 5,"E"),(6,"F")))
     pl.insert_song(0,song_4)
     pl.insert_song(2,song_5)
-    pl.inser_song(5,song_6)
-    asser list(pl) == [song_4,song_1,song_5,song_2,song_3,song_6]
+    pl.insert_song(5,song_6)
+    assert list(pl) == [song_4,song_1,song_5,song_2,song_3,song_6]
     assert pl.current_song() is song_1
     assert pl.tail.next is None
 
 def test_insert_bad_position():
     pl,song_1,song_2,song_3 =setup()
     song_4 =Song(4,"D","X","Y",100)
-    assert.insert_song(-1,song_4) is False
+    assert pl.insert_song(-1,song_4) is False
     assert pl.insert_song(10,song_4) is False
-    asser list(pl) == [song_1,song_2,song_3]
+    assert list(pl) == [song_1,song_2,song_3]
 
 def test_remove_head_middle_tail():
     pl,song_1,song_2,song_3= setup()
@@ -89,7 +89,7 @@ def test_search_total_display(capsys):
     pl.display_playlist()
     out = capsys.readouterr().out
     assert "Title: A" in out and "Title: C" in out
-    
+
 def test_reverse():
     pl, song_1, song_2,song_3 = setup()
     pl.next_song()              
