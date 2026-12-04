@@ -10,12 +10,14 @@ There is no audio or user interface, only the playlist logic.
 ## Files
 
 ```
-model.py               Song class (id, title, artist, album, duration)
-singly.py              Singly linked playlist
-doubly.py              Doubly linked playlist (can also go back)
+tests/                  Tests for all three playlists
 circular_playlist.py   Circular playlist (wraps from the last song to the first)
 demo.py                Runs the example from the assignment
-tests/                 Tests for all three playlists
+doubly_playlist.py              Doubly linked playlist (can also go back)
+model.py               Song class (id, title, artist, album, duration)
+singly_playlist.py              Singly linked playlist
+Report.md               result analyzing regarding to the complexity
+README.md                a clarification about the structure and how to run 
 ```
 
 ## What you need
