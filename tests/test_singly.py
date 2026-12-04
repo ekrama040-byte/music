@@ -67,6 +67,14 @@ def test_remove_missing_and_only():
         pl.remove_song(i)
     assert pl.head is None and pl.tail is None and pl.current is None
 
+def test_remove_current():
+    pl,song_1,song_2,song_3 =setup()
+    pl.next_song()
+    pl.remove_song(2)
+    assert pl.current_song() is song_3
+    pl.remove_song(3)
+    assert pl.current_song() is song_1
+
 
 
 
