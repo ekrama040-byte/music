@@ -10,3 +10,17 @@ def setup():
     for song in (song_1 , song_2, song_3):
         pl.add_song(song)
     return pl,song_1,song_2,song_3
+
+def test_empty():
+    pl =SinglyLinkedList()
+    assert pl.head is None and pl.tail is None and pl.current is None
+    assert pl.current_song() is None
+    assert pl.next_song() is None
+    assert pl.remove_song(1) is False
+    assert pl.total_duration() == 0
+
+def test_add():
+    pl,song_1,song_2,song_3 =setup()
+    assert list(pl) == [song_1,song_2,song_3]
+    assert pl.current_song() is song_1
+    asser pl.tail.next is None
