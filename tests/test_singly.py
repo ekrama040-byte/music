@@ -81,15 +81,15 @@ def test_next_stops_at_end():
     assert pl.next_song() is song_3
     assert pl.next_song() is song_3
 
- def test_search_total_display(capsys):
-        pl,song_1,song_2,son_3 = setup()
-        assert pl.search_song("b") == [song_2]
-        assert pl.search_song("none")==[]
-        assert pl.total_duration() == 620
-        pl.display_Playlist()
-        out = capsys.readouterr().out
-        assert "Title: A" in out and "Title: C" in out
-
+def test_search_total_display(capsys):
+    pl, song_1, song_2, song_3 = setup()
+    assert pl.search_song("b") == [song_2]
+    assert pl.search_song("none") == []
+    assert pl.total_duration() == 620
+    pl.display_playlist()
+    out = capsys.readouterr().out
+    assert "Title: A" in out and "Title: C" in out
+    
 def test_reverse():
     pl, song_1, song_2,song_3 = setup()
     pl.next_song()              
@@ -97,6 +97,15 @@ def test_reverse():
     assert list(pl) == [song_3,song_2,song_1]
     assert pl.current_song() is song_2
     assert pl.tail.next is None
+
+def test_brief_example():
+    pl, song_1, song_2, song_3 = setup()
+    pl.next_song()
+    pl.remove_song(2)
+    assert list(pl) == [song_1, song_3] and pl.current_song() is song_3
+    assert pl.total_duration() == 380
+    pl.reverse_playlist()
+    assert list(pl) == [song_3, song_1] and pl.current_song() is song_3
 
 
 
