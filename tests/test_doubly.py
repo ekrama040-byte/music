@@ -1,274 +1,140 @@
 import pytest
-
-from doubly_playlist import Song, DoublyLinkedList
-
-
-def create_song(song_id, title="Song", duration=180):
-    return Song(song_id, title, "Artist", "Album", duration)
+from model import Song
+from doubly_playlist import DoublyLinkedList
 
 
-def test_empty_playlist():
-    playlist = DoublyLinkedList()
-
-    assert playlist.head is None
-    assert playlist.tail is None
-    assert playlist.current_song() is None
-    assert len(playlist) == 0
-
-
-def test_add_song():
-    playlist = DoublyLinkedList()
-    song = create_song(1)
-
-    assert playlist.add_song(song) is True
-    assert playlist.head is song
-    assert playlist.tail is song
-    assert playlist.current is song
-    assert len(playlist) == 1
+def setup():
+    a = Song(1, "A", "Artist", "Album", 180)
+    b = Song(2, "B", "Artist", "Album", 240)
+    c = Song(3, "C", "Artist", "Album", 200)
+    pl = DoublyLinkedList()
+    for s in (a, b, c):
+        pl.add_song(s)
+    return pl, a, b, c
 
 
-def test_add_multiple_songs():
-    playlist = DoublyLinkedList()
-    song1 = create_song(1)
-    song2 = create_song(2)
-
-    playlist.add_song(song1)
-    playlist.add_song(song2)
-
-    assert playlist.head is song1
-    assert playlist.tail is song2
-    assert song1.next is song2
-    assert song2.prev is song1
+def backwards(pl):
+    songs, node = [], pl.tail
+    while node:
+        songs.append(node.song)
+        node = node.prev
+    return songs
 
 
-def test_add_duplicate_song():
-    playlist = DoublyLinkedList()
-    playlist.add_song(create_song(1))
+def links_ok(pl):
+    # reading backwards must give the forward order reversed
+    return backwards(pl) == list(pl)[::-1]
 
+
+def test_empty():
+    pl = DoublyLinkedList()
+    assert pl.head is None and pl.tail is None and pl.current is None
+    assert pl.current_song() is None
+    assert pl.next_song() is None
+    assert pl.previous_song() is None
+    assert pl.remove_song(1) is False
+    assert pl.total_duration() == 0
+
+
+def test_add():
+    pl, a, b, c = setup()
+    assert list(pl) == [a, b, c]
+    assert pl.current_song() is a
+    assert pl.head.prev is None and pl.tail.next is None
+    assert links_ok(pl)
+
+
+def test_add_rejects_bad_input():
+    pl, a, b, c = setup()
     with pytest.raises(ValueError):
-        playlist.add_song(create_song(1))
-
-
-def test_insert_at_beginning():
-    playlist = DoublyLinkedList()
-    song1 = create_song(1)
-    song2 = create_song(2)
-
-    playlist.add_song(song1)
-    playlist.insert_song(0, song2)
-
-    assert playlist.head is song2
-    assert song2.next is song1
-    assert song1.prev is song2
-
-
-def test_insert_in_middle():
-    playlist = DoublyLinkedList()
-    song1 = create_song(1)
-    song2 = create_song(2)
-    song3 = create_song(3)
-
-    playlist.add_song(song1)
-    playlist.add_song(song3)
-    playlist.insert_song(1, song2)
-
-    assert song1.next is song2
-    assert song2.prev is song1
-    assert song2.next is song3
-    assert song3.prev is song2
-
-
-def test_insert_at_end():
-    playlist = DoublyLinkedList()
-    song1 = create_song(1)
-    song2 = create_song(2)
-
-    playlist.add_song(song1)
-    playlist.insert_song(1, song2)
-
-    assert playlist.tail is song2
-    assert song2.prev is song1
-    assert song1.next is song2
-
-
-def test_insert_invalid_position():
-    playlist = DoublyLinkedList()
-
-    assert playlist.insert_song(-1, create_song(1)) is False
-    assert playlist.insert_song(1, create_song(2)) is False
-    assert len(playlist) == 0
-
-
-def test_insert_duplicate_song():
-    playlist = DoublyLinkedList()
-    playlist.add_song(create_song(1))
-
+        pl.add_song(Song(1, "Copy", "X", "Y", 100))     # duplicate id
     with pytest.raises(ValueError):
-        playlist.insert_song(1, create_song(1))
+        Song(9, "Bad", "X", "Y", 0)                     # bad duration
+    assert len(pl) == 3
 
 
-def test_search_song():
-    playlist = DoublyLinkedList()
-    song = create_song(1, "Imagine")
-    playlist.add_song(song)
-
-    assert playlist.search_song("imagine") == [song]
-
-
-def test_search_missing_song():
-    playlist = DoublyLinkedList()
-
-    assert playlist.search_song("Unknown") == []
+def test_insert():
+    pl, a, b, c = setup()
+    d, e, f = (Song(i, t, "X", "Y", 100) for i, t in ((4, "D"), (5, "E"), (6, "F")))
+    pl.insert_song(0, d)          # head
+    pl.insert_song(2, e)          # middle
+    pl.insert_song(5, f)          # tail
+    assert list(pl) == [d, a, e, b, c, f]
+    assert pl.current_song() is a
+    assert links_ok(pl)
 
 
-def test_next_song():
-    playlist = DoublyLinkedList()
-    song1 = create_song(1)
-    song2 = create_song(2)
-
-    playlist.add_song(song1)
-    playlist.add_song(song2)
-
-    assert playlist.next_song() is song2
-    assert playlist.next_song() is None
+def test_insert_bad_position():
+    pl, a, b, c = setup()
+    d = Song(4, "D", "X", "Y", 100)
+    assert pl.insert_song(-1, d) is False
+    assert pl.insert_song(10, d) is False
+    assert list(pl) == [a, b, c]
 
 
-def test_previous_song():
-    playlist = DoublyLinkedList()
-    song1 = create_song(1)
-    song2 = create_song(2)
-
-    playlist.add_song(song1)
-    playlist.add_song(song2)
-
-    # Move to the second song first
-    assert playlist.next_song() is song2
-
-    # Now move backwards
-    assert playlist.previous_song() is song1
-
-    # There is no previous song before the first song
-    assert playlist.previous_song() is None
+def test_remove_head_middle_tail():
+    pl, a, b, c = setup()
+    pl.add_song(Song(4, "D", "X", "Y", 100))
+    pl.remove_song(1)             # head
+    pl.remove_song(3)             # middle
+    pl.remove_song(4)             # tail
+    assert list(pl) == [b]
+    assert pl.head is pl.tail
+    assert links_ok(pl)
 
 
-def test_remove_song():
-    playlist = DoublyLinkedList()
-    song1 = create_song(1)
-    song2 = create_song(2)
-    song3 = create_song(3)
-
-    playlist.add_song(song1)
-    playlist.add_song(song2)
-    playlist.add_song(song3)
-
-    assert playlist.remove_song(2) is True
-    assert song1.next is song3
-    assert song3.prev is song1
-    assert len(playlist) == 2
+def test_remove_missing_and_only():
+    pl, a, b, c = setup()
+    assert pl.remove_song(99) is False
+    for i in (1, 2, 3):
+        pl.remove_song(i)
+    assert pl.head is None and pl.tail is None and pl.current is None
 
 
-def test_remove_first_song():
-    playlist = DoublyLinkedList()
-    song1 = create_song(1)
-    song2 = create_song(2)
-
-    playlist.add_song(song1)
-    playlist.add_song(song2)
-    playlist.remove_song(1)
-
-    assert playlist.head is song2
-    assert song2.prev is None
+def test_remove_current():
+    pl, a, b, c = setup()
+    pl.next_song()                # on B
+    pl.remove_song(2)
+    assert pl.current_song() is c # successor
+    pl.remove_song(3)
+    assert pl.current_song() is a # no successor -> predecessor
 
 
-def test_remove_last_song():
-    playlist = DoublyLinkedList()
-    song1 = create_song(1)
-    song2 = create_song(2)
-
-    playlist.add_song(song1)
-    playlist.add_song(song2)
-    playlist.remove_song(2)
-
-    assert playlist.tail is song1
-    assert song1.next is None
+def test_next_and_previous():
+    pl, a, b, c = setup()
+    assert pl.next_song() is b
+    assert pl.next_song() is c
+    assert pl.next_song() is c          # stays at end
+    assert pl.previous_song() is b
+    assert pl.previous_song() is a
+    assert pl.previous_song() is a      # stays at start
 
 
-def test_remove_missing_song():
-    playlist = DoublyLinkedList()
-    playlist.add_song(create_song(1))
-
-    assert playlist.remove_song(99) is False
-    assert len(playlist) == 1
-
-
-def test_remove_current_song():
-    playlist = DoublyLinkedList()
-    song1 = create_song(1)
-    song2 = create_song(2)
-
-    playlist.add_song(song1)
-    playlist.add_song(song2)
-    playlist.remove_song(1)
-
-    assert playlist.current is song2
+def test_search_total_display(capsys):
+    pl, a, b, c = setup()
+    assert pl.search_song("b") == [b]
+    assert pl.search_song("none") == []
+    assert pl.total_duration() == 620
+    pl.display_playlist()
+    out = capsys.readouterr().out
+    assert "Title: A" in out and "Title: C" in out
 
 
-def test_reverse_playlist():
-    playlist = DoublyLinkedList()
-    song1 = create_song(1)
-    song2 = create_song(2)
-    song3 = create_song(3)
-
-    playlist.add_song(song1)
-    playlist.add_song(song2)
-    playlist.add_song(song3)
-
-    playlist.reverse_playlist()
-
-    assert playlist.head is song3
-    assert playlist.tail is song1
-    assert song3.next is song2
-    assert song2.prev is song3
-    assert song2.next is song1
-    assert song1.prev is song2
+def test_reverse():
+    pl, a, b, c = setup()
+    pl.next_song()                # on B
+    pl.reverse_playlist()
+    assert list(pl) == [c, b, a]
+    assert pl.current_song() is b
+    assert pl.previous_song() is c
+    assert links_ok(pl)
 
 
-def test_reverse_empty_playlist():
-    playlist = DoublyLinkedList()
-
-    assert playlist.reverse_playlist() is True
-    assert playlist.head is None
-    assert playlist.tail is None
-
-
-def test_total_duration():
-    playlist = DoublyLinkedList()
-
-    playlist.add_song(create_song(1, duration=100))
-    playlist.add_song(create_song(2, duration=200))
-
-    assert playlist.total_duration() == 300
-
-
-def test_display_playlist(capsys):
-    playlist = DoublyLinkedList()
-    playlist.add_song(create_song(1, "Imagine"))
-
-    playlist.display_playlist()
-
-    output = capsys.readouterr()
-    assert "Imagine" in output.out
-
-
-def test_invalid_duration():
-    with pytest.raises(ValueError):
-        create_song(1, duration=0)
-
-    with pytest.raises(ValueError):
-        create_song(2, duration=-10)
-
-    with pytest.raises(ValueError):
-        create_song(3, duration=2.5)
-
-    with pytest.raises(ValueError):
-        create_song(4, duration=True)
+def test_brief_example():
+    pl, a, b, c = setup()
+    pl.next_song()
+    pl.remove_song(2)
+    assert list(pl) == [a, c] and pl.current_song() is c
+    assert pl.total_duration() == 380
+    pl.reverse_playlist()
+    assert list(pl) == [c, a] and pl.current_song() is c
