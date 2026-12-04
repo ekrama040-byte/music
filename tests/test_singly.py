@@ -59,7 +59,14 @@ def test_remove_head_middle_tail():
     assert list(pl) ==[song_2]
     assert pl.head is pl.tail
     assert pl.tail.next is None
-    
+
+def test_remove_missing_and_only():
+    pl,song_1,song_2,song_3 =setup()
+    assert pl.remove_song(99) is False
+    for i in (1,2,3):
+        pl.remove_song(i)
+    assert pl.head is None and pl.tail is None and pl.current is None
+
 
 
 
